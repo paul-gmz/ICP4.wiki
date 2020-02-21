@@ -22,15 +22,25 @@ Movie, rating, user dataset
 * `create table moviedb.movie(movieId string, title string, genres array<string>) row format delimited fields terminated by ',' collection items terminated by '|';` creating a table movie in moviedb database with predefined datatypes. This table has a complex data type array of string.
 * `load data local inpath '/home/cloudera/Documents/Inclass/ICP4/movies.csv' into table moviedb.movie;` Loads the data into the movie table.
 
-* create database ratingdb;
-* create table ratingdb.rating(userId string, movieId string, rating double, timestamp int) row format delimited fields terminated by ',';
-* load data local inpath '/home/cloudera/Documents/Inclass/ICP4/ratings.csv' into table ratingdb.rating;
-select * from ratingdb.rating limit 5;
+* `create database ratingdb;` creating a ratingdb database
+* `create table ratingdb.rating(userId string, movieId string, rating double, timestamp int) row format delimited fields terminated by ',';` creating a table rating in ratingdb database with above schema.
+* `load data local inpath '/home/cloudera/Documents/Inclass/ICP4/ratings.csv' into table ratingdb.rating;`
+`select * from ratingdb.rating limit 5;` Loading the data into the table
 
-* create database userdb;
-* create table userdb.user(userId string, gender string, occupation string, zipCode string) row format delimited fields terminated by ',';
-* load data local inpath '/home/cloudera/Documents/Inclass/ICP4/users.txt' into table userdb.user;
-select * from userdb.user limit 5;
+* `create database userdb;` creating userdb database
+* `create table userdb.user(userId string, gender string, occupation string, zipCode string) row format delimited fields terminated by ',';` creating a table user in userdb database with the above schema
+* `load data local inpath '/home/cloudera/Documents/Inclass/ICP4/users.txt' into table userdb.user;`
+`select * from userdb.user limit 5;` loading the database into the table
+
+* `select title, genres from moviedb.movie where array_contains(genres, 'Action') and array_contains(genres, 'Drama');` Performing a query on movie table which gets the title and genres when genre column which contains array of genres includes 'Action' and 'Drama'.
+
+* `select movieId, rating from ratingdb.rating where rating == '5.0' limit 20;` getting movieId and rating from rating table where rating is equals to 5.0
+
+* `select m.title, m.genres, r.rating from moviedb.movie as m join ratingdb.rating as r on m.movieId = r.movieId where array_contains(genres, 'Action') and r.rating > 3.5 order by r.rating desc limit 20;` Here I am joining movie and rating table and getting title, genres, rating where genres contains action and rating is greater than 3.5.
+
+Bonus question 
+* `select m.title, m.genres, r.rating, u.gender from moviedb.movie as m join ratingdb.rating as r on m.movieId = r.movieId join userdb.user as u on r.userId= u.userId where (array_contains(m.genres, "Action") and array_contains(m.genres, "Drama")) and (r.rating > 4.4 and r.rating < 4.9) and u.gender = 'M';` Here I am joining movie, rating, user table. Selecting title, genres, rating, gender when genres contains action and drama and rating is in between 4.4 and 4.9 and gender is male. 
+
 
 
 ## Output
