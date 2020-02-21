@@ -16,6 +16,23 @@ Olympic data set
 * `load data local inpath '/home/cloudera/Documents/Inclass/ICP4/olympic_data.csv' into table olympicdc.olympic;` loading the data into olympic table.
 * `select year, country, total from olympicdb.olympic where sport='Shooting' group by year, country, total;` Performing a query that selects year, country and total where sport equals shooting and groups by year, country and total.
 
+Movie, rating, user dataset
+
+* `create database moviedb;` creating a database moviedb
+* `create table moviedb.movie(movieId string, title string, genres array<string>) row format delimited fields terminated by ',' collection items terminated by '|';` creating a table movie in moviedb database with predefined datatypes. This table has a complex data type array of string.
+* `load data local inpath '/home/cloudera/Documents/Inclass/ICP4/movies.csv' into table moviedb.movie;` Loads the data into the movie table.
+
+* create database ratingdb;
+* create table ratingdb.rating(userId string, movieId string, rating double, timestamp int) row format delimited fields terminated by ',';
+* load data local inpath '/home/cloudera/Documents/Inclass/ICP4/ratings.csv' into table ratingdb.rating;
+select * from ratingdb.rating limit 5;
+
+* create database userdb;
+* create table userdb.user(userId string, gender string, occupation string, zipCode string) row format delimited fields terminated by ',';
+* load data local inpath '/home/cloudera/Documents/Inclass/ICP4/users.txt' into table userdb.user;
+select * from userdb.user limit 5;
+
+
 ## Output
 ## Limitation/Issues
 ## References
