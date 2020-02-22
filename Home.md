@@ -43,7 +43,7 @@ Movie, rating, user dataset
 * `select m.title, m.genres, r.rating from moviedb.movie as m join ratingdb.rating as r on m.movieId = r.movieId where array_contains(genres, 'Action') and r.rating > 3.5 order by r.rating desc limit 20;` Here I am joining movie and rating table and getting title, genres, rating where genres contains action and rating is greater than 3.5.
 ![](https://github.com/paul-gmz/ICP4/blob/master/Documentation/3_6.PNG)
 Bonus question 
-* `select m.title, m.genres, r.rating, u.gender from moviedb.movie as m join ratingdb.rating as r on m.movieId = r.movieId join userdb.user as u on r.userId= u.userId where (array_contains(m.genres, "Action") and array_contains(m.genres, "Drama")) and (r.rating > 4.4 and r.rating < 4.9) and u.gender = 'M';` Here I am joining movie, rating, user table. Selecting title, genres, rating, gender when genres contains action and drama and rating is in between 4.4 and 4.9 and gender is male. 
+* `select m.title, m.genres, r.rating, u.gender from moviedb.movie as m join ratingdb.rating as r on m.movieId = r.movieId join userdb.user as u on r.userId= u.userId where (array_contains(m.genres, "Action") or array_contains(m.genres, "Drama")) and (r.rating > 4.4 and r.rating < 4.9) and u.gender = 'M';` Here I am joining movie, rating, user table. Selecting title, genres, rating, gender when genres contains action and drama and rating is in between 4.4 and 4.9 and gender is male. 
 ![](https://github.com/paul-gmz/ICP4/blob/master/Documentation/bonus_1.PNG)
 
 
